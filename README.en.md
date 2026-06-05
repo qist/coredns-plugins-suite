@@ -153,6 +153,12 @@ install -m 0644 deploy/openwrt/coredns.config /etc/config/coredns
         # bypass_ip 192.168.0.155
         safesearch off
         parental off
+        parental {
+            url https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/gambling.medium.txt
+            url https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.medium.txt
+            url https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/nsfw.txt
+           # file /etc/coredns/parental-extra.txt
+        }
     }
     speedcheck {
         speed-check-mode ping,tcp:443,tcp:80
