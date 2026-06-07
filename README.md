@@ -166,6 +166,7 @@ install -m 0644 deploy/openwrt/coredns.config /etc/config/coredns
         speed-check-parallel on
         speed-cache-ttl 60s
         speed-ip-mode ipv6,ipv4
+        # on v4 v6 协议族最快ip winner 返回真正最快IP 
         speed-ip-parallel on
         speed-host-override mtalk.google.com|tcp:5228|ipv6,ipv4
         speed-host-override www.gstatic.com|tcp:80,tcp:443|ipv4
@@ -238,7 +239,8 @@ https://.:8443 {
         speed-check-parallel on
         speed-cache-ttl 60s
         speed-ip-mode ipv6,ipv4
-        speed-ip-parallel on
+        # on v4 v6 协议族最快ip winner 返回真正最快IP 
+        speed-ip-parallel winner
         speed-host-override www.qq.com,tcp:443,ipv4
         check_http_send "HEAD / HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n"
         check_http_expect_alive http_2xx http_3xx http_4xx
