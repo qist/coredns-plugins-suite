@@ -51,7 +51,7 @@ git clone --depth 1 https://github.com/qist/resolve.git "${WORKDIR}/coredns/plug
 cd "${WORKDIR}/coredns"
 
 log "applying resolve patch"
-git apply --3way plugin/resolve/server_https.patch
+patch -p1 < plugin/resolve/server_https.patch
 
 log "injecting hostlist and speedcheck into plugin.cfg"
 ensure_line_after "plugin.cfg" "tsig:tsig" "hostlist:hostlist"
