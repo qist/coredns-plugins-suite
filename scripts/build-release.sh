@@ -46,19 +46,19 @@ git clone --depth 1 --branch "${COREDNS_TAG}" https://github.com/coredns/coredns
 log "cloning extra plugins"
 git clone --depth 1 https://github.com/qist/hostlist.git "${WORKDIR}/coredns/plugin/hostlist"
 git clone --depth 1 https://github.com/qist/speedcheck.git "${WORKDIR}/coredns/plugin/speedcheck"
-git clone --depth 1 https://github.com/qist/resolve.git "${WORKDIR}/coredns/plugin/resolve"
+git clone --depth 1 https://github.com/qist/qdoh.git "${WORKDIR}/coredns/plugin/qdoh"
 
 cd "${WORKDIR}/coredns"
 
-log "applying resolve patch"
-patch -p1 < plugin/resolve/server_https.patch
+log "applying qdoh patch"
+patch -p1 < plugin/qdoh/qdoh.patch
 
 log "injecting hostlist and speedcheck into plugin.cfg"
 ensure_line_after "plugin.cfg" "tsig:tsig" "hostlist:hostlist"
 ensure_line_after "plugin.cfg" "cache:cache" "speedcheck:speedcheck"
 
 log "plugin order summary"
-grep -nE 'edns0:resolve|resolve:resolve|hostlist:hostlist|speedcheck:speedcheck' plugin.cfg
+grep -nE 'qdoh:qdoh|hostlist:hostlist|speedcheck:speedcheck' plugin.cfg
 
 log "running go generate coredns.go"
 go generate coredns.go

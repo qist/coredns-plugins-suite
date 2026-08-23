@@ -87,10 +87,12 @@
     }
 }
 
-https://.:8443 {
-    tls /apps/nginx/sslkey/tycng.com/ecc/fullchain.crt /apps/nginx/sslkey/tycng.com/ecc/private.key
-    edns0 on
-    resolve
+qdoh://.:8443 {
+    qdoh {
+        tls /apps/nginx/sslkey/tycng.com/ecc/fullchain.crt /apps/nginx/sslkey/tycng.com/ecc/private.key
+        edns0 on
+        resolve
+    }
     forward . 127.0.0.1:53 {
         max_concurrent 1000
     }

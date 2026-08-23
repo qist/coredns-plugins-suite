@@ -97,7 +97,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: "1.26.2"
+          go-version: stable
 
       - name: Build release assets
         run: |
@@ -120,7 +120,7 @@ jobs:
             Extra plugins:
             - `qist/hostlist`
             - `qist/speedcheck`
-            - `qist/resolve`
+            - `qist/qdoh`
           files: ${{ runner.temp }}/release/*
         env:
           GITHUB_TOKEN: ${{ github.token }}

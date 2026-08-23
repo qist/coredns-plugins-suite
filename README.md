@@ -8,7 +8,7 @@
 
 - [qist/hostlist](https://github.com/qist/hostlist)
 - [qist/speedcheck](https://github.com/qist/speedcheck)
-- [qist/resolve](https://github.com/qist/resolve)
+- [qist/qdoh](https://github.com/qist/qdoh)
 
 ## 工作流行为
 
@@ -34,9 +34,9 @@ GitHub Actions 工作流为 `Build CoreDNS Release`，支持定时触发和手�
 脚本执行内容：
 
 1. 拉取指定的 CoreDNS tag
-2. 拉取 `hostlist`、`speedcheck`、`resolve`
-3. 对 `resolve` 应用补丁
-4. 向 `plugin.cfg` 注入插件
+2. 拉取 `hostlist`、`speedcheck`、`qdoh`
+3. 对 `qdoh` 应用补丁
+4. 向 `plugin.cfg` 注入 `hostlist` 和 `speedcheck`（`qdoh` 已由补丁注入）
 5. 执行 `make -f Makefile.release release`
 6. 复制 `release/` 目录产物到目标输出目录
 
@@ -206,10 +206,12 @@ install -m 0644 deploy/openwrt/coredns.config /etc/config/coredns
     }
 }
 
-https://.:8443 {
-    tls /apps/nginx/sslkey/tycng.com/ecc/fullchain.crt /apps/nginx/sslkey/tycng.com/ecc/private.key
-    edns0 on
-    resolve
+qdoh://.:8443 {
+    qdoh {
+        tls /apps/nginx/sslkey/tycng.com/ecc/fullchain.crt /apps/nginx/sslkey/tycng.com/ecc/private.key
+        edns0 on
+        resolve
+    }
     forward . 127.0.0.1:53 {
         max_concurrent 1000
     }

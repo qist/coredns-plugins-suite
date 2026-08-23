@@ -1,5 +1,5 @@
 [Unit]
-Description=CoreDNS with hostlist, speedcheck and resolve plugins
+Description=CoreDNS with hostlist, speedcheck and qdoh plugins
 Documentation=https://github.com/qist/coredns-plugins-suite
 Wants=network-online.target
 After=network-online.target

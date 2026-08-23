@@ -8,7 +8,7 @@ This repository follows the latest stable semver tag from [CoreDNS](https://gith
 
 - [qist/hostlist](https://github.com/qist/hostlist)
 - [qist/speedcheck](https://github.com/qist/speedcheck)
-- [qist/resolve](https://github.com/qist/resolve)
+- [qist/qdoh](https://github.com/qist/qdoh)
 
 ## Workflow Behavior
 
@@ -34,9 +34,9 @@ Both CI and local builds use the same script:
 The script performs the following steps:
 
 1. Clone the specified CoreDNS tag
-2. Clone `hostlist`, `speedcheck`, and `resolve`
-3. Apply the `resolve` patch
-4. Inject plugins into `plugin.cfg`
+2. Clone `hostlist`, `speedcheck`, and `qdoh`
+3. Apply the `qdoh` patch
+4. Inject `hostlist` and `speedcheck` into `plugin.cfg` (`qdoh` is already injected by the patch)
 5. Run `make -f Makefile.release release`
 6. Copy artifacts from `release/` into the target output directory
 
@@ -205,10 +205,12 @@ install -m 0644 deploy/openwrt/coredns.config /etc/config/coredns
     }
 }
 
-https://.:8443 {
-    tls /apps/nginx/sslkey/tycng.com/ecc/fullchain.crt /apps/nginx/sslkey/tycng.com/ecc/private.key
-    edns0 on
-    resolve
+qdoh://.:8443 {
+    qdoh {
+        tls /apps/nginx/sslkey/tycng.com/ecc/fullchain.crt /apps/nginx/sslkey/tycng.com/ecc/private.key
+        edns0 on
+        resolve
+    }
     forward . 127.0.0.1:53 {
         max_concurrent 1000
     }
