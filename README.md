@@ -23,7 +23,7 @@ GitHub Actions 工作流为 `Build CoreDNS Release`，支持定时触发和手�
 5. 产物上传到 CoreDNS 对应的最新 tag release 中，而不是上传到当前仓库原有较低 tag 的 release 中
 6. 如果当前仓库第一次运行、还没有任何标准语义化 tag，则直接使用 CoreDNS 最新 tag 构建并发布
 
-手动运行时可以指定 `coredns_tag`，如果留空则仍然按最新 CoreDNS tag 处理。
+手动运行时可以指定 `coredns_tag`，如果留空则仍然按最新 CoreDNS tag 处理；勾选 `force` 可以在仓库已有同版本 tag 时强制重新打包（用于只更新插件、不升 CoreDNS 版本的场景）。
 
 ## 构建方式
 

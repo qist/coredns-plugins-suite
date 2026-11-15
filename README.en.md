@@ -23,7 +23,7 @@ Scheduled behavior:
 5. Upload assets to the CoreDNS target tag release, not to an older local tag release
 6. If this repository has no stable semver tag yet on the first run, build and publish the latest CoreDNS tag directly
 
-Manual runs can specify `coredns_tag`; if left empty, the workflow still uses the latest CoreDNS tag.
+Manual runs can specify `coredns_tag`; if left empty, the workflow still uses the latest CoreDNS tag. Enabling `force` rebuilds an already released tag, which is useful when only the plugins changed.
 
 ## Build Method
 

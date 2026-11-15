@@ -7,6 +7,11 @@ on:
         description: "指定要构建的 CoreDNS tag，留空则自动取最新"
         required: false
         type: string
+      force:
+        description: "强制重新打包（即使仓库已有同版本 tag）"
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: "23 2 * * *"
 
@@ -67,6 +72,12 @@ jobs:
             if [[ "${latest}" == "${current_repo_tag}" ]]; then
               should_build=false
             fi
+          fi
+
+          # Manual runs can force a rebuild of an already released tag so the
+          # assets pick up plugin updates without bumping the CoreDNS version.
+          if [[ "${{ inputs.force }}" == "true" ]]; then
+            should_build=true
           fi
 
           {
